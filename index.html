@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тренажёр Celpe-Bras</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Тренажёр Celpe-Bras">
+<meta name="description" content="Тренажёр экзамена Celpe-Bras на русском: структура, даты 2027/1, пробный экзамен по настоящим заданиям 2026/2, устная часть, разбор 2019/2 с ключом INEP, самооценка 0–5 и список того, что подтянуть, ссылки на прошлые экзамены.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10171f);
+  --ink:light-dark(#16283b,#e8eef4);
+  --soft:light-dark(#506275,#a6b5c4);
+  --field:light-dark(#f1f4f6,#1a242f);
+  --line:light-dark(#cfd8df,#35444f);
+  --btn:light-dark(#16283b,#e8eef4);
+  --btnink:light-dark(#ffffff,#10171f);
+  --link:light-dark(#1f4f9e,#8fb8f5);
+  --ok:light-dark(#dff2e2,#173c25);
+  --bad:light-dark(#fde6da,#4a2716);
+  --task:light-dark(#fff0c0,#3d3413);
+  --green:#1c7a3a; --yellow:#fdc22c; --blue:#2f57a3; --grey:#d9dbdd; --orange:#f7962d;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif;padding-bottom:96px;overflow-wrap:break-word}
+.in{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(32px,6.4vw,50px);line-height:1.08;font-weight:800;margin:0 0 16px;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,31px);line-height:1.18;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin-bottom:6px}
+a{color:var(--link);text-underline-offset:3px}
+.soft{color:var(--soft);font-size:15.5px}
+section{margin:0 0 48px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:var(--soft);font:500 16px/1 Onest,system-ui,sans-serif;padding:0 12px;min-height:52px;cursor:pointer;border-radius:0}
+nav button[aria-current="page"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -4px 0 var(--yellow)}
+.hero{padding:44px 0 40px;margin-bottom:40px}
+.f-green{background:var(--green);color:#fff}.f-yellow{background:var(--yellow);color:#16283b}
+.f-blue{background:var(--blue);color:#fff}.f-grey{background:var(--grey);color:#16283b}
+.hero p{font-size:18px;margin-bottom:22px}
+.hero a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnink);font:600 16px/1.25 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.f-green .btn{background:#fff;color:#16283b;border-color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.time{display:flex;gap:3px;margin:0 0 10px;border-radius:12px;overflow:hidden}
+.time div{padding:12px 10px;min-width:0;font-size:15px;line-height:1.3}
+.time b{display:block;font-size:18px}
+.levels{display:grid;gap:3px;margin:0 0 14px;border-radius:12px;overflow:hidden}
+.levels div{display:flex;justify-content:space-between;gap:14px;padding:11px 16px}
+.levels span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:0 0 14px}
+td,th{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:28px 0 0}
+.tasks button{border:0;border-radius:12px 12px 0 0;min-height:76px;padding:12px;text-align:left;font:600 16px/1.25 Onest,system-ui,sans-serif;cursor:pointer}
+.tasks button small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.tasks button[aria-pressed="false"]{margin-bottom:10px;border-radius:12px}
+.thead{padding:26px 24px;border-radius:0 0 14px 14px;margin-bottom:36px}
+.thead h2{margin-bottom:6px}.thead p{margin:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;margin-bottom:40px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px}
+.step>div:last-child{padding-top:7px}
+.q{margin:0 0 22px;border:0;padding:0;min-width:0}
+.q legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;min-height:46px;padding:11px 15px;margin-bottom:6px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.4 Onest,system-ui,sans-serif;cursor:pointer}
+.opt[data-r="ok"]{background:var(--ok);border-color:var(--green);font-weight:600}
+.opt[data-r="bad"]{background:var(--bad);border-color:var(--orange)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.brief{background:var(--task);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.brief p:last-child{margin:0}
+textarea{display:block;width:100%;min-height:300px;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,system-ui,sans-serif;resize:vertical;margin-bottom:8px}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line);max-width:68ch}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.group{margin-bottom:24px}
+.grade{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;width:100%;text-align:left;align-items:start;padding:12px;margin-bottom:6px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.45 Onest,system-ui,sans-serif;cursor:pointer}
+.grade b{font-size:26px;line-height:1;font-weight:800;text-align:center;padding-top:2px}
+.grade[aria-pressed="true"]{background:var(--ok);border-color:var(--green)}
+.ai{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.ai:empty{display:none}
+video{display:block;width:100%;max-height:420px;background:#000;border-radius:12px;margin-bottom:12px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.pick button{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px/1 Onest,system-ui,sans-serif;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.ep{background:var(--field);border-radius:14px;padding:20px;margin-bottom:12px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.sums div{border-radius:14px;padding:18px}
+.sums b{display:block;font-size:38px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.skill{padding:16px 0;border-bottom:1px solid var(--line)}
+.skill h3{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.track{height:12px;border-radius:6px;background:var(--field);overflow:hidden;margin-bottom:8px}
+.track i{display:block;height:100%;background:var(--green)}
+.track i.mid{background:var(--yellow)}.track i.low{background:var(--orange)}
+.skill p{margin:0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+#clock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#16283b;color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+#clock .in{display:flex;align-items:center;gap:14px;min-height:64px}
+#clock b{font-size:26px;font-variant-numeric:tabular-nums;font-weight:800}
+#clock span{flex:1;font-size:15px;line-height:1.3}
+#clock button{border:1.5px solid #8aa0b5;background:none;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font:600 15px/1 Onest,system-ui,sans-serif;cursor:pointer}
+#clock[hidden]{display:none}
+@media(max-width:620px){
+  body{font-size:16px}
+  .tasks{grid-template-columns:1fr 1fr}.tasks button,.tasks button[aria-pressed="false"]{border-radius:12px;min-height:64px;margin:0}.tasks button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
+  .thead{border-radius:14px;margin-top:14px;padding:22px 18px}
+  .step{grid-template-columns:minmax(0,1fr)}.num{margin-bottom:6px}
+  .sums{grid-template-columns:1fr}.sums div{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}.sums b{order:2;font-size:30px}
+  .row .btn{flex:1 1 100%}
+  .time.wr{flex-direction:column}.time.wr div{flex:none!important}
+  #clock span{font-size:14px}#clock button{padding:0 11px}
+}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .4s ease-out}}
+</style>
+</head>
+<body>
+<nav aria-label="Разделы"><div class="in" id="nav"></div></nav>
+<main id="main"></main>
+<div id="clock" hidden><div class="in"><b id="clk"></b><span id="clkl"></span><button id="clkp" type="button"></button><button id="clkx" type="button">Убрать</button></div></div>
+<script>
+{
+const U='https://www.ufrgs.br/acervocelpebras/wp-content/uploads/';
+const I='https://download.inep.gov.br/outras_acoes/celpe_bras/provas/';
+const PB='https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/';
+const CAD=U+'2026/12/Tarefas_Celpe_Bras_PROVA2_2026_2_PRINCIPAL-BRASIL.pdf';
+const EPS=U+'2026/12/EPs_PROVA2_Celpe_Bras_2026_2_BRASIL_.pdf';
+const ROT=U+'2026/12/Roteiros_PROVA2_Celpe_Bras_2026_2_BRASIL_FINAL_.pdf';
+const COM=PB+'caderno_tarefas_comentadas_celpebras_edicao_2019_2_segunda_edicao.pdf';
+const DOC=PB+'documento_base_do_exame_celpe_bras.pdf';
+const EDI='https://www.gov.br/inep/pt-br/dou/sei_2141890_edital_189.pdf';
+const INEP='https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras/provas';
+const ACE='https://www.ufrgs.br/acervocelpebras/acervo/';
+const Lk=(h,t,c)=>`<a href="${h}" target="_blank" rel="noopener"${c?` class="${c}"`:''}>${t}</a>`;
+
+const T=[
+{id:'t1',f:'green',name:'Trem que flutua sobre os trilhos',kind:'видео',mins:30,page:2,
+ media:[U+'2026/12/CELPE-BRAS_2026_2_TAREFA-1_TREM-QUE-FLUTUA-SOBRE-OS-TRILHOS.mp4','Открыть видео экзамена'],
+ mnote:'Ролик записан в файле два раза подряд: второй показ начинается примерно на третьей минуте, а после шестой идёт чёрный экран. Не останавливайте и не перематывайте, на экзамене этого сделать нельзя.',
+ quiz:[
+  ['От чьего имени вы пишете?',['Журналист, который снимал репортаж','Один из координаторов проекта','Студент, который ездит на этом поезде'],1],
+  ['Кому адресован текст?',['Промышленным компаниям, возможным партнёрам','Мэрии города','Читателям сайта университета'],0],
+  ['Чего вы добиваетесь?',['Чтобы люди чаще пользовались поездом','Чтобы проект освещали в прессе','Чтобы адресат дал деньги на расширение проекта'],2]],
+ brief:'Вы один из координаторов проекта MagLev и ищете средства на его расширение. Напишите e-mail промышленным компаниям, возможным партнёрам, с просьбой о финансировании. Расскажите, что представляет собой проект, и подчеркните преимущества такого транспорта.',
+ knote:'Ключ составлен по расшифровке исходного репортажа TV Brasil. На экзамене показали сокращённую версию, поэтому какой-то из пунктов мог в неё не войти. Официального ключа к 2026/2 найти не удалось.',
+ facts:['Назван проект: MagLev Cobra, разработка Coppe/UFRJ','Объяснено, как он работает: поезд парит над рельсами на магнитной левитации, без трения','Тихий, не загрязняет воздух, энергию дают солнечные панели','Строить дешевле, чем обычный поезд или метро: нужно меньше строительных работ','Что уже есть: линия 200 метров на территории университета, по ней возят людей','Зачем деньги: дорогой прототип в натуральную величину и выход за пределы кампуса'],
+ genre:['Есть тема письма, обращение к компаниям, прощание и подпись','Вы представились координатором проекта','Просьба о финансировании высказана прямо, и понятно, что получит партнёр']},
+{id:'t2',f:'yellow',name:'Hábitos de sono na adolescência',kind:'аудио',mins:50,page:4,
+ media:[U+'2026/12/CELPE-BRAS_2026_2_TAREFA-2_Habitos-de-sono-na-adolescencia.mp4','Открыть аудио экзамена'],
+ mnote:'Запись звучит в файле два раза подряд, второй раз начинается на отметке 2:45. На экране только заставка. Делайте заметки по-португальски: числа, места, выводы.',
+ quiz:[
+  ['От чьего имени вы пишете?',['Исследователь сна','Мать школьника','Представитель учеников школы'],2],
+  ['Кому адресован текст?',['Дирекции школы','Другим ученикам','Министерству образования'],0],
+  ['Чего вы добиваетесь?',['Чтобы школа провела своё исследование','Чтобы изменили время начала уроков','Чтобы подростки раньше ложились спать'],1]],
+ brief:'Ученики вашей школы узнали об исследовании, которое связывает сон и учёбу, и хотят, чтобы уроки начинались в другое время. Вы их представитель. Напишите e-mail дирекции: расскажите об исследовании в штате Парана, попросите изменить расписание и подчеркните выгоды для учеников.',
+ knote:'Саму запись расшифровать не удалось. Факты взяты из публикаций о том же исследовании (Jornal da USP в пересказе eCycle, Gazeta SP), поэтому это ориентир. Если вы услышали что-то другое, верьте записи.',
+ facts:['Где и с кем: старшеклассники одной школы в Палотине, штат Парана','Что сделали: на время перенесли начало уроков на час, с 7:30 на 8:30','Результат: спали дольше, меньше уставали, были в лучшем настроении','Стало лучше и с учёбой','Подростки не начали ложиться позже из-за нового расписания','Когда вернули прежнее время, улучшения пропали'],
+ genre:['Есть тема письма, вежливое обращение к дирекции, прощание и подпись','Вы представились представителем учеников','Просьба изменить начало уроков высказана прямо']},
+{id:'t3',f:'blue',name:'Pequena África',kind:'текст',mins:50,page:6,
+ quiz:[
+  ['От чьего имени вы пишете?',['Автор сайта о путешествиях, который сам прошёл этот тур','Гид, который продаёт тур','Историк, который изучает работорговлю'],0],
+  ['Для кого текст?',['Для туристического агентства','Для читателей сайта, которые собираются в поездку','Для школьников'],1],
+  ['Что должен сделать текст?',['Сообщить о ценах и расписании','Раскритиковать городские власти','Рассказать о своём опыте и посоветовать маршрут'],2]],
+ read:[
+  ['Почему этот район назвали «Маленькой Африкой»?',['Там открыли музей африканского искусства','Туда переехали беженцы из африканских стран','После отмены рабства там поселилось много чернокожих жителей'],2],
+  ['Как нашли Cemitério dos Pretos Novos?',['Его обнаружила семья во время ремонта у себя дома','Его раскопали археологи при строительстве метро','Его место всегда было известно и отмечено на картах'],0],
+  ['Чем Дамиана Флоренсиос недовольна в школьных учебниках?',['В них слишком много дат','Рассказ о чернокожих в них обрывается на отмене рабства','В них нет карты портовой зоны'],1],
+  ['Что происходит у Pedra do Sal по понедельникам?',['Собираются круги самбы','Проходят бесплатные экскурсии','Работает ярмарка еды'],0]],
+ brief:'Вы ведёте сайт о маршрутах по Бразилии и только что прошли тур «Pequena África» в Рио. Напишите для сайта текст о своём опыте: назовите главные места, подчеркните, почему важно восстанавливать африканское историческое наследие, и посоветуйте тур читателям, которые собираются в город.',
+ knote:'Ключ составлен по тексту задания. Официального ключа к 2026/2 найти не удалось.',
+ facts:['Сказано, где проходит тур: портовая зона Рио-де-Жанейро','Largo da Prainha или Cais do Valongo с пояснением, что там было','Cemitério dos Pretos Novos и его история','Pedra do Sal и самба','Объяснено, почему важно восстанавливать это наследие','Маршрут прямо рекомендован читателям, которые едут в Рио'],
+ genre:['Написано от первого лица, как личный опыт','Есть заголовок, и чувствуется, что вы говорите с читателями сайта','Это рассказ с впечатлениями, а не пересказ статьи']},
+{id:'t4',f:'grey',name:'Código de Vestimenta',kind:'текст',mins:50,page:8,
+ quiz:[
+  ['От чьего имени вы пишете?',['Управляющий домом','Один из недовольных жильцов','Журналист газеты'],1],
+  ['Какой это жанр?',['Статья в газету','Личное письмо соседу','Коллективное обращение с подписями (abaixo-assinado)'],2],
+  ['Чего вы добиваетесь?',['Приостановить новое правило и собрать подписи соседей','Сменить управляющего','Объяснить жильцам, как теперь одеваться'],0]],
+ read:[
+  ['В чём состоит новое правило?',['По дому нельзя ходить в шлёпанцах','Чтобы администрация приняла жильца, он должен быть одет как на работу','Сотрудники дома обязаны носить форму'],1],
+  ['Как его приняли, по словам представителя дома?',['Проголосовали на собрании после жалоб жильцов','Управляющий решил сам','Этого потребовала мэрия'],0],
+  ['Какие проблемы жилец считает настоящими?',['Высокую плату и нехватку парковки','Шум от ремонта и плохую охрану','Закрытый корт, выключенные лифты, мусор из окон'],2],
+  ['Что случилось с домом в апреле 2022 года?',['В нём закончили капитальный ремонт','Его признали охраняемым памятником','В нём сменилась администрация'],1]],
+ brief:'Вы живёте в Edifício JK, и вас возмутило новое правило администрации. Вы решили собрать подписи. Напишите текст обращения: выступите против правила, попросите его приостановить, укажите на настоящие проблемы дома и попросите соседей подписать документ.',
+ knote:'Ключ составлен по тексту задания. Официального ключа к 2026/2 найти не удалось.',
+ facts:['Объяснено, что за правило и кого оно касается','Есть хотя бы один ваш довод против: произвол, люди у себя дома, нападки на непохожих','Есть просьба приостановить правило','Названы настоящие проблемы: корт, пустующие помещения, лифты, мусор из окон','Соседей просят подписать'],
+ genre:['Написано от имени жильцов: «nós, moradores…»','Ясно, к кому обращаются, а в конце есть место для подписей','Тон твёрдый, но официальный']}
+];
+const OWN=['Факты пересказаны своими словами, без списанных фраз','Каждый абзац работает на цель текста, лишнего нет','Мысли связаны: видно, что из чего следует'];
+const LNG=['Проверены род, число и согласование','Проверены времена глаголов и предлоги','Текст поймёт человек, который не видел источник'];
+const SC={5:'Задача выполнена: ясно, кто пишет, кому и зачем. Факты переработаны по-своему, текст связный. Редкие ошибки не мешают.',4:'Всё сделано, но в одном-двух местах есть неточность, пропуск или неловкая фраза.',3:'Задача выполнена, но часть сведений пропущена или плохо увязана. Местами читать трудно.',2:'Сделано поверхностно: что-то понято неверно, жанр смешан с другим, цель видна не до конца.',1:'Язык очень ограничен, ошибки постоянные. Тема угадывается, а задача почти не решена.',0:'Другая тема, списанный источник или слишком мало текста.'};
+const OSC={5:'Говорите свободно и сами развиваете разговор. Словарь широкий, сбои единичные.',4:'Говорите свободно, сбоев немного.',3:'Поддерживаете разговор, но с паузами. Иногда не понимаете вопрос или не находите слово.',2:'Чаще отвечаете коротко, собеседнику приходится повторять и переформулировать.',1:'Много пауз, часто не понимаете обычную речь.',0:'Почти не участвуете в разговоре.'};
+const CR=[['c','Понимание на слух','понимаете вопросы без повтора'],['i','Ведение разговора','развиваете тему сами, а не ждёте следующего вопроса'],['fl','Беглость','говорите без долгих пауз'],['lx','Словарь','хватает точных слов, мало слов из других языков'],['gr','Грамматика','формы и согласование не мешают понять'],['pr','Произношение','вас понимают с первого раза; акцент допустим']];
+const EP=['Consumo de orgânicos','Eventos climáticos extremos','A importância das bibliotecas','Me digam a verdade','Bets: aposta quem quer?','Energia renovável','Na pele, com amor','Vai com medo mesmo','Hobbies analógicos','Vacine-se','Cartuns pela educação','O amanhã começa ontem','A geopolítica das terras-raras','Viajante espacial','Infância em exposição','Cozinha ancestral','Sala de aula off-line','O bom de ser curioso','Soberania digital','Algoritmo'];
+const K19=[
+{f:'green',n:'Línguas indígenas',p:3,m:[U+'2021/12/2019-2-video-1.mp4','Видео'],b:'Вы учитель. Напишите для сайта школы материал о Международном годе языков коренных народов: о самом событии, о положении этих языков в Бразилии и о том, что делают для их сохранения.',
+ k:['2019 год выбрала Unesco','Почти 500 тысяч человек говорят на этих языках, но через 50 лет языки могут исчезнуть','Из более чем тысячи языков осталось около 170','Группа Indiomas в Unicamp записывает языки, готовит учителей и делает учебные материалы','Сделан первый сайт полностью на языке коренного народа'],s:[20,22,24,26,28,30],d:16},
+{f:'yellow',n:'Redes de apoio à amamentação',p:5,m:[U+'2021/12/2019-2-Audio-1.mp4','Аудио'],b:'Вы состоите в общественной организации, которая поддерживает грудное вскармливание. Напишите листовку для медпунктов и роддомов: чем оно полезно, что такое сети поддержки и зачем они нужны.',
+ k:['ВОЗ советует шесть месяцев только грудного молока, затем до двух лет вместе с другой едой','Меньше инфекций у ребёнка, позже меньше риск ожирения, гипертонии и аллергии','Крепнет связь матери и ребёнка','Сеть поддержки: семья, отец, работа, общество','На работе нужны условия, чтобы сцеживать и хранить молоко'],s:[37,39,41,43,45,47],d:34},
+{f:'blue',n:'Sustentabilidade',p:7,b:'Вы биолог. Прочитав о проекте Жуана Кампос-Силвы, вы решили сделать похожий у себя в городе. Напишите e-mail частным компаниям: попросите поддержки, скажите, что вас вдохновило, и представьте своё предложение.',
+ k:['Проект защищает рыбу пираруку с помощью устойчивого промысла и получил премию Rolex','Жители по очереди дежурят в домиках на озёрах и отпугивают браконьеров','Через три года можно просить разрешение на лов: в определённый сезон и по квоте','Популяция выросла на 425 %','У вашего собственного проекта есть место, цель и план'],s:[53,55,57,59,61,63],d:51},
+{f:'grey',n:'Caixinha de som',p:9,b:'Вы прочли статью о переносных колонках на пляже и пишете в раздел писем читателей газеты Estadão. Отстаивайте свою точку зрения на вопросы, которые поднял автор.',
+ k:['Ясно, за вы или против, и позиция не меняется','Есть ссылка на статью и на поднятый в ней спор: чья свобода важнее','Есть ваши собственные доводы, а не только пересказ','Письмо обращено к газете'],s:[69,71,73,75,77,79],d:67}
+];
+const GU=[
+['Письмо читателя о колонках на пляже. Обращение к газете есть, позиция держится до конца, текст связный. Но несколько фраз нескладны, а в одном месте автор спорит с тем, что написано в статье.',4,72,'Действие выполнено и жанр верный. Сбои локальные, поэтому снят один балл.'],
+['Ещё одно письмо о колонках. Автор пересказывает статью, первую фразу почти списал. Своего мнения толком нет, читать местами трудно.',2,76,'Пересказ без своей позиции не решает задачу: просили отстаивать точку зрения.'],
+['Материал для сайта школы о языках коренных народов. Автор говорит как учитель со своими учениками, все три просьбы задания выполнены своими словами. Пара слов взята из другого языка.',5,21,'Высший балл не требует текста без ошибок. Важнее ясный адресат и собственный голос.'],
+['Письмо о колонках целиком собрано из фраз самой статьи.',0,80,'Списанный текст не показывает, что автор понял прочитанное.'],
+['Письмо о колонках. Позиция есть: колонки дают людям отдых, но пользоваться ими надо с умом. Жанр верный. Ошибки в грамматике и выборе слов иногда заставляют перечитывать.',3,74,'Задача решена, поэтому не ниже 3. Чтение местами спотыкается, поэтому не 4.'],
+['Очень короткое письмо о колонках. Позиция едва намечена, ошибки почти в каждой фразе, смысл местами теряется.',1,78,'Задача затронута очень поверхностно, а язык мешает её решить.']
+];
+const S26=[['Festival Fartura','Журналист крупной газеты пишет статью в раздел гастрономии: что это за фестиваль, какая у него цель, чем там заняться и как выбирают особых гостей.',2,[U+'2026/05/CELPE-BRAS_2026_1_TAREFA-1_FESTIVAL_FARTURA.mp4','Видео']],
+['Cardápio QR Code','Вы согласны с радиожурналистом и пишете открытое письмо городским властям: просите закон о меню по QR-коду и приводите доводы.',4,[U+'2026/05/CELPE-BRAS_2026_1_TAREFA-2_CARDAPIO_QRCODE_.mp4','Аудио']],
+['Cantigas de roda','Вы отвечаете за троих маленьких детей и пишете e-mail в их школу: предлагаете ввести хороводные песни и объясняете, чем они полезны.',6],
+['Desigualdade racial na mídia','Вы директор по персоналу. Пишете предложение коллегам по правлению: зачем нужно разнообразие среди руководителей и какие шаги сделать.',8]];
+const ARC=[['2025/2','2025/caderno_de_questoes_2025_2.pdf'],['2025/1','2025/caderno_de_questoes_2025_1.pdf'],['2024/2','2024/caderno_de_questoes_2024_2.pdf'],['2024/1','2024/caderno_de_questoes_2024_1.pdf'],['2023/2','2023/caderno_de_questoes_2023_2.pdf'],['2023/1','2023/caderno_de_questoes_2023_1.pdf'],['2022','2022/caderno_de_questoes_2022.pdf'],['2021','2021/caderno_de_questoes_2021.pdf'],['2020','2020/caderno_de_questoes_2020.pdf'],['2019/2','2019/prova_2019_2_edicao.pdf'],['2019/1','2019/prova_2019_1_edicao.pdf']];
+const V=[['exam','Об экзамене'],['mock','Пробный экзамен'],['oral','Устная часть'],['learn','Разбор с ключом'],['res','Результат'],['arc','Все экзамены']];
+
+const KEY='celpe-trainer-1';
+const blank=()=>({view:'exam',cur:0,t:{},oral:{eps:[],inter:null,cr:{}},guess:{},timer:null});
+let S=blank(), sample=null, aiBusy=false, started=false;
+const ts=id=>S.t[id]||(S.t[id]={quiz:{},read:{},text:'',chk:{},open:false,grade:null,ai:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const main=$('#main');
+
+const level=x=>x<2?'Без сертификата':x<=2.75?'Intermediário':x<=3.5?'Intermediário Superior':x<=4.25?'Avançado':'Avançado Superior';
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>x==null?'–':x.toFixed(2).replace('.',',');
+
+function nav(){
+  $('#nav').innerHTML=V.map(([k,n])=>`<button type="button" data-go="${k}"${S.view===k?' aria-current="page"':''}>${n}</button>`).join('');
+}
+function quizHtml(id,part,qs,st){
+  return qs.map((q,i)=>{const a=st[i],done=a!=null;
+    return `<fieldset class="q"><legend>${q[0]}</legend>${q[1].map((o,j)=>`<button type="button" class="opt" data-k="${id}-${part}-${i}-${j}" data-quiz="${part}" data-i="${i}" data-j="${j}"${done?' disabled':''}${done&&j===q[2]?' data-r="ok"':done&&j===a?' data-r="bad"':''}>${o}${done&&j===q[2]?' (верно)':done&&j===a?' (ваш ответ)':''}</button>`).join('')}</fieldset>`}).join('');
+}
+const step=(n,f,h,b)=>`<div class="step"><div class="num f-${f}">${n}</div><div><h3>${h}</h3>${b}</div></div>`;
+const checks=(id,g,arr,c)=>arr.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}-${g}${i}" data-chk="${g}${i}"${c[g+i]?' checked':''}><span>${x}</span></label>`).join('');
+
+const VIEW={
+exam(){return `<div class="hero f-green"><div class="in"><h1>Попробуйте Celpe-Bras на настоящих заданиях</h1><p>Экзамен проверяет, умеете ли вы решать задачи на португальском: написать письмо, убедить, рассказать, поговорить. Тестов по грамматике и вариантов ответа в нём нет.</p><button type="button" class="btn" data-go="mock">Начать пробный экзамен</button></div></div>
+<div class="in">
+<section><h2>Как проходит экзамен</h2>
+<p>Письменная часть длится 3 часа. В ней четыре задания, и каждое заканчивается вашим текстом.</p>
+<div class="time wr"><div class="f-green" style="flex:30"><b>1. Видео</b>30 минут</div><div class="f-yellow" style="flex:50"><b>2. Аудио</b>около 50 минут</div><div class="f-blue" style="flex:50"><b>3. Текст</b>около 50 минут</div><div class="f-grey" style="flex:50"><b>4. Текст</b>около 50 минут</div></div>
+<p class="soft">На задания 2, 3 и 4 дают 2 часа 30 минут вместе, делите их сами. Видео и аудио включают по два раза подряд. Если не успели дописать первое задание, к нему можно вернуться позже.</p>
+<p>Устная часть длится 20 минут. Это разговор с экзаменатором, а второй экзаменатор слушает и ставит оценки.</p>
+<div class="time"><div class="f-green" style="flex:1"><b>5 мин</b>О вас</div><div class="f-yellow" style="flex:1"><b>5 мин</b>Карточка 1</div><div class="f-blue" style="flex:1"><b>5 мин</b>Карточка 2</div><div class="f-grey" style="flex:1"><b>5 мин</b>Карточка 3</div></div>
+<p class="soft">Вопросы о вас берут из анкеты, которую заполняют при регистрации. На карточке картинка с коротким текстом, по-португальски она называется elemento provocador.</p></section>
+<section><h2>В зачёт идёт худшая из двух частей</h2>
+<p>За каждую часть ставят от 0 до 5. Например, за письменную 4,20, а за устную 2,90: итог 2,90. Поэтому слабую часть выгоднее подтянуть, чем улучшать сильную.</p>
+<div class="levels"><div class="f-green"><span>Avançado Superior</span><span>4,26–5,00</span></div><div class="f-blue"><span>Avançado</span><span>3,51–4,25</span></div><div class="f-yellow"><span>Intermediário Superior</span><span>2,76–3,50</span></div><div style="background:var(--orange);color:#16283b"><span>Intermediário</span><span>2,00–2,75</span></div><div class="f-grey"><span>Без сертификата</span><span>0–1,99</span></div></div></section>
+<section><h2>За что ставят оценку за текст</h2>
+<ul><li>Понятно, кто пишет, кому и зачем.</li><li>Соблюдён жанр: письмо похоже на письмо, листовка на листовку.</li><li>Нужные факты взяты из видео, аудио или статьи и пересказаны своими словами.</li><li>Текст связный, ошибки не мешают его понять.</li></ul>
+<p>Списанный источник получает 0. А текст с редкими ошибками может получить 5.</p></section>
+<section><h2>Ближайший экзамен: 2027/1</h2>
+<div class="scroll"><table><tr><th scope="row">Регистрация</th><td>22 февраля – 5 марта 2027, ${Lk('https://celpebras.inep.gov.br','celpebras.inep.gov.br')}</td></tr><tr><th scope="row">Оплата</th><td>до 9 марта; в Бразилии не больше R$ 290</td></tr><tr><th scope="row">Экзамен</th><td>27–30 апреля 2027, письменная и устная части</td></tr><tr><th scope="row">Результат</th><td>30 июня 2027</td></tr></table></div>
+<p class="soft">Источник: ${Lk(EDI,'Edital № 189/2026')}. Перед регистрацией проверьте, не вышли ли поправки.</p></section>
+<section><h2>Правила, на которых теряют работу</h2>
+<ul><li>Пишите чёрной ручкой. Текст карандашом или с замазкой аннулируют.</li><li>Имя ставьте только на обложке. В самих текстах вашего имени и подписи быть не должно: если письму нужна подпись, придумайте её.</li><li>Пишите разборчиво и только в отведённых полях.</li><li>Книги, конспекты и записи в аудиторию брать нельзя.</li></ul></section>
+<section><h2>Как заниматься с этой страницей</h2>
+<ol><li>Пройдите пробный экзамен. Весь он занимает 3 часа 20 минут, но можно делать по одному заданию в день.</li><li>Попросите кого-нибудь сыграть экзаменатора в устной части.</li><li>Откройте «Результат»: там видно, что западает и чем это тренировать.</li></ol>
+<p class="soft">Ответы хранятся только в этом браузере. Видео и аудио загружаются с сайта UFRGS, листы заданий открываются с официальных сайтов в новой вкладке.</p></section></div>`},
+
+mock(){const timer=t=>`<div class="row"><button type="button" class="btn" data-k="tm1" data-timer="${t.mins}" data-label="Задание ${S.cur+1}">Засечь ${t.mins} минут</button>${S.cur?'<button type="button" class="btn alt" data-k="tm2" data-timer="150" data-label="Задания 2, 3 и 4">2 ч 30 мин на все три</button>':''}</div>`;const t=T[S.cur],s=ts(t.id),qd=Object.keys(s.quiz).length===3;let n=1,h='';
+h+=step(n++,t.f,'Прочитайте задание в оригинале',`<p>${t.read?'На той же странице текст, на который нужно опираться.':'Сначала задание, потом запись. Время идёт вместе с записью, поэтому засеките его до того, как её включить.'}</p>${t.media?timer(t):''}<div class="row">${Lk(CAD+'#page='+t.page,'Открыть задание, стр. '+t.page,'btn')}${t.media?Lk(t.media[0],t.media[1],'btn'):''}</div>${t.media?`<video controls preload="none" playsinline src="${t.media[0]}" aria-label="${t.kind} экзамена"></video><p class="soft">${t.mnote} Если запись не включается здесь, откройте её кнопкой выше.</p>`:''}`);
+h+=step(n++,t.f,'Проверьте, поняли ли вы задачу',quizHtml(t.id,'quiz',t.quiz,s.quiz)+(qd?`<div class="brief"><p><b>Задание по-русски.</b> ${t.brief}</p></div>`:'<p class="soft">Когда ответите на все вопросы, появится перевод задания.</p>'));
+if(t.read)h+=step(n++,t.f,'Проверьте, поняли ли вы статью',quizHtml(t.id,'read',t.read,s.read)+'<p class="soft">На экзамене таких вопросов нет. Они составлены для этой страницы.</p>');
+h+=step(n++,t.f,'Напишите текст',`<p>${S.cur===0?'На экзамене на это задание даётся 30 минут вместе с просмотром.':'На задания 2, 3 и 4 вместе даётся 2 часа 30 минут, то есть около 50 минут на каждое.'}</p>${t.media?'':timer(t)}<textarea id="txt" data-k="txt" lang="pt-BR" spellcheck="false" aria-label="Ваш текст на португальском" placeholder="Escreva aqui…"></textarea><p class="soft"><span id="wc"></span> Минимальный объём в эдитале не указан, но за слишком короткий текст ставят 0. Хотя бы раз напишите от руки: на экзамене будет ручка и бумага.</p>`);
+h+=step(n++,t.f,'Сверьте с ключом',s.open?`<p class="soft">${t.knote}</p><p>Отмечайте то, что действительно есть в вашем тексте.</p><div class="group"><h3>Факты</h3>${checks(t.id,'f',t.facts,s.chk)}</div><div class="group"><h3>Жанр и адресат</h3>${checks(t.id,'g',t.genre,s.chk)}</div><div class="group"><h3>Свои слова и связность</h3>${checks(t.id,'o',OWN,s.chk)}</div><div class="group"><h3>Язык</h3>${checks(t.id,'l',LNG,s.chk)}</div>`:`<p>В ключе подсказки к тексту, поэтому откройте его, когда закончите писать.</p><button type="button" class="btn" data-k="open" data-open="1">Текст готов, показать ключ</button>`);
+if(s.open){
+h+=step(n++,t.f,'Поставьте себе оценку',`<p>Это шкала, по которой проверяют экзамен, в кратком пересказе. ${Lk(DOC+'#page=41','Полная шкала')}.</p>${[5,4,3,2,1,0].map(g=>`<button type="button" class="grade" data-k="gr${g}" data-grade="${g}" aria-pressed="${s.grade===g}"><b>${g}</b><span>${SC[g]}</span></button>`).join('')}<p class="soft">Трудно решить? В разделе «Разбор с ключом» есть настоящие работы с оценками.</p>`);
+h+=step(n++,t.f,'Проверьте текст с помощью ИИ',`<p>Скопируйте готовый запрос вместе с вашим текстом и вставьте его в Claude или другой чат. Он назовёт примерную оценку, сильные места и ошибки с исправлениями. Это не официальная проверка.</p><div class="row">${sample?`<button type="button" class="btn" id="aib" data-k="ai" data-ai="1">Проверить текст</button>`:''}<button type="button" class="btn alt" data-k="cp" data-copy="1">Скопировать запрос для любого чата</button></div><p class="soft" id="aim" role="status"></p><div class="ai" id="aio"></div>`);
+h+=S.cur<3?`<button type="button" class="btn" data-task="${S.cur+1}">Перейти к заданию ${S.cur+2}</button>`:`<button type="button" class="btn" data-go="oral">Перейти к устной части</button>`;}
+return `<div class="in"><div class="tasks">${T.map((x,i)=>`<button type="button" class="f-${x.f}" data-k="tk${i}" data-task="${i}" aria-pressed="${i===S.cur}">Задание ${i+1}<small>${x.kind}${ts(x.id).grade!=null?', оценка '+ts(x.id).grade:''}</small></button>`).join('')}</div>
+<div class="thead f-${t.f}"><h2 lang="pt-BR">${t.name}</h2><p>Celpe-Bras 2026/2, самое новое издание в архиве</p></div>${h}</div>`},
+
+oral(){const o=S.oral;const pick=(k,v)=>`<div class="pick" role="group">${[0,1,2,3,4,5].map(n=>`<button type="button" data-k="${k}${n}" data-pick="${k}" data-n="${n}" aria-pressed="${v===n}">${n}</button>`).join('')}</div>`;
+return `<div class="hero f-blue"><div class="in"><h1>Устная часть: 20&nbsp;минут разговора</h1><p>Лучше вдвоём. Один отвечает, второй открывает лист экзаменатора и задаёт вопросы. Одному тоже можно: включите диктофон и отвечайте вслух.</p></div></div><div class="in">
+<section><h2>Первые 5 минут: о вас</h2><p>Экзаменатор спрашивает о том, что вы написали в анкете. Подготовьте рассказ о семье, работе, учёбе, увлечениях и о том, зачем вам португальский.</p><button type="button" class="btn" data-k="ot0" data-timer="5" data-label="Разговор о вас">Засечь 5 минут</button></section>
+<section><h2>Три карточки по 5 минут</h2><p>Около минуты молча смотрите и читаете. Затем экзаменатор спрашивает, о чём материал, и задаёт восемь вопросов. Обычно они идут от картинки к вашему мнению, а последний часто о том, как с этим в вашей стране.</p>
+<div class="row"><button type="button" class="btn" data-k="dr" data-draw="1">${o.eps.length?'Вытянуть другие три':'Вытянуть три карточки'}</button></div>
+${o.eps.map((e,i)=>`<div class="ep"><h3 lang="pt-BR">${i+1}. ${EP[e]}</h3><div class="row" style="margin-bottom:0">${Lk(EPS+'#page='+(e+1),'Карточка для отвечающего','btn')}${Lk(ROT+'#page='+(e+4),'Вопросы для экзаменатора','btn alt')}<button type="button" class="btn alt" data-k="ot${i+1}" data-timer="5" data-label="Карточка ${i+1}: первую минуту молча">Засечь 5 минут</button></div></div>`).join('')}
+<p class="soft">Карточки и вопросы настоящие, из издания 2026/2. Всего их двадцать. Отвечающему лучше не заглядывать в вопросы.</p></section>
+<section><h2>Оценка собеседника</h2><p>Одна общая оценка за разговор. Её ставит тот, кто задавал вопросы.</p>${[5,4,3,2,1,0].map(g=>`<button type="button" class="grade" data-k="in${g}" data-inter="${g}" aria-pressed="${o.inter===g}"><b>${g}</b><span>${OSC[g]}</span></button>`).join('')}</section>
+<section><h2>Оценка наблюдателя</h2><p>Шесть отдельных оценок. Первые три вместе весят 50 %, словарь и грамматика 42 %, произношение 8 %.</p>${CR.map(c=>`<div style="margin-bottom:18px"><h3>${c[1]}</h3><p class="soft" style="margin-bottom:8px">${c[2]}</p>${pick(c[0],o.cr[c[0]])}</div>`).join('')}<p class="soft">Внутри каждой группы страница берёт простое среднее. Итог устной части: среднее между собеседником и наблюдателем.</p><button type="button" class="btn" data-go="res">Посмотреть результат</button></section></div>`},
+
+learn(){return `<div class="hero f-yellow"><div class="in"><h1>Экзамен 2019/2 с ключом INEP</h1><p>Для этого издания INEP опубликовал, что ждали в каждом задании, и показал настоящие работы с оценками от 0 до 5. Здесь удобно учиться до пробного экзамена.</p>${Lk(COM,'Открыть весь сборник (PDF)')}</div></div><div class="in">
+<section><h2>Какую оценку поставил бы экзаменатор?</h2><p>Это описания шести настоящих работ из сборника. Выберите оценку, а потом сравните с оригиналом.</p>
+${GU.map((g,i)=>{const a=S.guess[i];return `<div class="ep"><p>${g[0]}</p><div class="pick" role="group" aria-label="Оценка работы ${i+1}">${[0,1,2,3,4,5].map(n=>`<button type="button" data-k="gu${i}${n}" data-guess="${i}" data-n="${n}" aria-pressed="${a===n}">${n}</button>`).join('')}</div>${a!=null?`<p style="margin:12px 0 6px" role="status"><b>${a===g[1]?'Верно':'В сборнике'}: ${g[1]}.</b> ${g[3]}</p>${Lk(COM+'#page='+(g[2]+1),'Работа и разбор INEP')}`:''}</div>`}).join('')}</section>
+<section><h2>Четыре задания с ключом</h2><p>Попробуйте написать текст сами, а ключ откройте после.</p>
+${K19.map((k,i)=>`<div class="thead f-${k.f}" style="border-radius:14px;margin:26px 0 14px;padding:18px 20px"><h3 style="margin:0" lang="pt-BR">${i+1}. ${k.n}</h3></div><div class="row">${Lk(I+'2019/prova_2019_2_edicao.pdf#page='+k.p,'Задание','btn')}${k.m?Lk(k.m[0],k.m[1],'btn'):''}</div><details><summary>Задание по-русски</summary><p>${k.b}</p></details><details><summary>Ключ: что должно быть в тексте</summary><ul>${k.k.map(x=>`<li>${x}</li>`).join('')}</ul><p class="soft">Кратко по сборнику INEP, ${Lk(COM+'#page='+(k.d+2),'с. '+k.d)}.</p></details><details><summary>Работы с оценками</summary><p>${k.s.map((p,j)=>Lk(COM+'#page='+(p+2),'Оценка '+(5-j))).join(' · ')}</p></details>`).join('')}</section></div>`},
+
+res(){const R=calc();
+const adv={task:['Понимание задачи','Перед текстом отвечайте на три вопроса: кто я, кому пишу, чего хочу. Потренируйтесь только на заданиях из старых изданий, без написания текста.','arc'],
+aud:['Факты из видео и аудио','Слушайте запись дважды без пауз и записывайте числа, имена и причины. Потом сверяйтесь с ключом 2019/2, он официальный.','learn'],
+rd:['Чтение и факты из статьи','Читайте одну статью в день и выписывайте пять фактов своими словами. Подойдут задания 3 и 4 прошлых изданий.','arc'],
+gen:['Жанр и адресат','Выучите каркас e-mail, открытого письма, статьи и листовки: начало, обращение, просьба, конец. Посмотрите работы с оценкой 5.','learn'],
+own:['Свои слова и связность','Закройте источник и перескажите его вслух, потом пишите. Готовьте связки: além disso, no entanto, por isso, dessa forma.','learn'],
+lng:['Грамматика и точность','Соберите свои ошибки из проверки в список и перечитывайте каждый текст только с этим списком.','mock'],
+or:['Устная речь','Каждый день тяните одну карточку и говорите 5 минут. Отвечайте развёрнуто: мнение, причина, пример.','oral']};
+const sk=Object.keys(adv).filter(k=>R.sk[k]!=null).sort((a,b)=>R.sk[a]-R.sk[b]);
+return `<div class="in" style="padding-top:40px"><section><h1>Ваш результат</h1>
+<div class="sums"><div class="f-green"><b>${fmt(R.w)}</b>Письменная${R.wn<4?`, готово ${R.wn} из 4`:''}</div><div class="f-blue"><b>${fmt(R.o)}</b>Устная</div><div class="f-yellow"><b>${fmt(R.tot)}</b>Итог</div></div>
+${R.tot!=null?`<h2 lang="pt-BR">${level(R.tot)}</h2><p>${R.w===R.o?'Обе части на одном уровне.':`Итог определила ${R.w<R.o?'письменная':'устная'} часть: в зачёт идёт меньшая из двух оценок. С неё и стоит начать.`}</p>`:`<p>Итог появится, когда вы оцените все четыре текста и устную часть. ${R.wn||R.o!=null?'То, что уже сделано, видно ниже.':''}</p>`}
+<p class="soft">Это ориентир по вашим собственным отметкам. На экзамене каждый текст проверяют два человека, и их оценка может отличаться.</p></section>
+<section><h2>Что подтянуть</h2>${sk.length?sk.map(k=>{const v=R.sk[k],c=v>=.8?'':v>=.5?'mid':'low';return `<div class="skill"><h3><span>${adv[k][0]}</span><span>${Math.round(v*100)} %</span></h3><div class="track"><i class="${c}" style="width:${Math.max(3,v*100)}%"></i></div><p>${v>=.8?'Получается хорошо. Поддерживайте.':adv[k][1]+` <a href="#" data-go="${adv[k][2]}">Перейти к упражнениям</a>`}</p></div>`}).join(''):`<p>Пока нет данных. Начните с первого задания.</p><button type="button" class="btn" data-go="mock">К пробному экзамену</button>`}
+${sk.length?'<p class="soft" style="margin-top:14px">Процент показывает долю верных ответов и отмеченных пунктов. Слабое стоит первым.</p>':''}</section>
+<section><button type="button" class="btn alt" data-k="rs" data-reset="1">Начать заново</button><p class="soft" id="rsm" role="status" style="margin-top:10px"></p></section></div>`},
+
+arc(){return `<div class="in" style="padding-top:40px"><section><h1>Все прошлые экзамены</h1><p>Официальных места два. На сайте INEP, который проводит экзамен, лежат издания с 1998 года. Архив федерального университета UFRGS удобнее для тренировки: рядом с заданиями там есть видео и аудио.</p><div class="row">${Lk(INEP,'Страница INEP','btn')}${Lk(ACE,'Архив UFRGS','btn alt')}</div></section>
+<section><h2>Второй пробный: 2026/1</h2><p>Пройдите его через несколько недель и сравните результат с первым.</p>${S26.map((x,i)=>`<details><summary><span lang="pt-BR">${i+1}. ${x[0]}</span></summary><p>${x[1]}</p><div class="row">${Lk(I+'2026/caderno_de_questoes_2026_1.pdf#page='+x[2],'Задание','btn')}${x[3]?Lk(x[3][0],x[3][1],'btn alt'):''}</div></details>`).join('')}<p style="margin-top:14px">Устная часть: ${Lk(I+'2026/elementos_provocadores_2026_1_edicao.pdf','карточки')} и ${Lk(I+'2026/roteiro_de_interacao_1_edicao.pdf','вопросы экзаменатора')}.</p></section>
+<section><h2>Тетради заданий по годам</h2><div class="row">${ARC.map(a=>Lk(I+a[1],a[0],'btn alt" style="flex:0 1 auto;min-width:92px')).join('')}</div><p class="soft">Видео, аудио и карточки этих лет ищите в архиве UFRGS.</p></section>
+<section><h2>Откуда взято содержание</h2><ul><li>${Lk(CAD,'Задания 2026/2')}, ${Lk(EPS,'карточки')} и ${Lk(ROT,'вопросы экзаменатора')}: UFRGS</li><li>${Lk(COM,'Сборник заданий с разбором, 2019/2')}: INEP</li><li>${Lk(DOC,'Documento-base')}: INEP, шкалы оценки на с. 39 и 49–52, уровни на с. 64–69</li><li>${Lk(EDI,'Edital № 189/2026')}: даты, длительность и подсчёт баллов</li></ul><p class="soft">Русские пересказы, вопросы на понимание и ключи к 2026/2 составлены для этой страницы и не являются материалами INEP.</p></section></div>`}
+};
+
+function calc(){
+  const g=T.map(t=>ts(t.id).grade).filter(x=>x!=null);
+  const w=g.length?r2(g.reduce((a,b)=>a+b,0)/g.length):null;
+  const o=S.oral,c=o.cr,all=CR.every(x=>c[x[0]]!=null);
+  const ob=all?.5*(c.c+c.i+c.fl)/3+.42*(c.lx+c.gr)/2+.08*c.pr:null;
+  const or=ob!=null&&o.inter!=null?r2((ob+o.inter)/2):null;
+  const sk={},add={};
+  const put=(k,a,b)=>{const p=add[k]||(add[k]=[0,0]);p[0]+=a;p[1]+=b};
+  T.forEach((t,i)=>{const s=ts(t.id);
+    t.quiz.forEach((q,j)=>{if(s.quiz[j]!=null)put('task',s.quiz[j]===q[2]?1:0,1)});
+    (t.read||[]).forEach((q,j)=>{if(s.read[j]!=null)put('rd',s.read[j]===q[2]?1:0,1)});
+    if(s.open&&(s.grade!=null||Object.values(s.chk).some(Boolean))){const n=(p,a)=>a.filter((_,j)=>s.chk[p+j]).length;
+      put(i<2?'aud':'rd',n('f',t.facts),t.facts.length);put('gen',n('g',t.genre),t.genre.length);put('own',n('o',OWN),OWN.length);put('lng',n('l',LNG),LNG.length)}});
+  if(or!=null)put('or',or,5);
+  for(const k in add)sk[k]=add[k][0]/add[k][1];
+  return {w,wn:g.length,o:or,tot:g.length===4&&or!=null?Math.min(w,or):null,sk};
+}
+function words(){const n=(ts(T[S.cur].id).text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length;const e=$('#wc');if(e)e.textContent=`Слов: ${n}.`}
+function draw(top){
+  const a=document.activeElement,k=a&&a.dataset?a.dataset.k:null;
+  nav();main.innerHTML=VIEW[S.view]();
+  const x=$('#txt');if(x){x.value=ts(T[S.cur].id).text;words();const o=$('#aio');if(o)o.textContent=ts(T[S.cur].id).ai||''}
+  if(top){scrollTo(0,0);const c=$('#nav [aria-current]');if(c){const p=$('#nav');p.scrollLeft=c.offsetLeft-p.offsetLeft-60}}
+  else if(k){const e=main.querySelector(`[data-k="${k}"]`);if(e)e.focus({preventScroll:true})}
+  save();
+}
+function prompt(){const t=T[S.cur],s=ts(t.id);
+return `Ты опытный экзаменатор Celpe-Bras. Проверь текст кандидата, родной язык которого русский. Отвечай по-русски, простыми словами, без разметки Markdown.
+
+Задание (пересказ): ${t.brief}
+
+Факты из источника, которые уместно использовать (не все обязательны): ${t.facts.join('; ')}.
+Признаки жанра: ${t.genre.join('; ')}.
+
+Шкала: ${[5,4,3,2,1,0].map(g=>g+' - '+SC[g]).join(' ')}
+
+Ответь так:
+1. Примерная оценка от 0 до 5 и одно предложение почему.
+2. Решена ли задача: кто пишет, кому, зачем, верный ли жанр.
+3. Каких важных фактов не хватает или что понято неверно.
+4. До шести главных ошибок языка: как написано, как надо, короткое объяснение.
+5. Одно упражнение на эту неделю.
+Не завышай оценку. Если текста мало для оценки, так и скажи.
+
+Текст кандидата:
+${s.text}`}
+async function runAI(){
+  const id=T[S.cur].id,s=ts(id),m=$('#aim');
+  if(s.text.trim().length<80){m.textContent='Сначала напишите текст в поле выше, хотя бы несколько предложений.';return}
+  if(aiBusy)return;aiBusy=true;$('#aib').disabled=true;m.textContent='Claude читает текст…';
+  const here=()=>S.view==='mock'&&T[S.cur].id===id;
+  try{const r=await sample(prompt(),{onText:({text})=>{if(here()){const o=$('#aio');if(o)o.textContent=text}}});
+    s.ai=r.text;save();if(here()){$('#aio').textContent=r.text;$('#aim').textContent=''}}
+  catch(e){const c=e&&e.code;if(here())$('#aim').textContent=c==='rate_limited'?'Лимит запросов исчерпан. Попробуйте позже или скопируйте запрос в чат.':c==='not_granted'?'Проверка здесь недоступна. Скопируйте запрос и вставьте его в чат с Claude.':'Проверка не удалась. Попробуйте ещё раз или скопируйте запрос.';}
+  aiBusy=false;const b=$('#aib');if(b)b.disabled=false;
+}
+function tick(){
+  const c=$('#clock'),t=S.timer;if(!t){c.hidden=true;return}
+  c.hidden=false;const left=Math.max(0,Math.round(((t.paused!=null?t.paused:t.end-Date.now()))/1000));
+  const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=String(left%60).padStart(2,'0');
+  $('#clk').textContent=h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`;
+  $('#clkl').textContent=left?t.label:'Время вышло. Допишите фразу и остановитесь.';
+  $('#clkp').textContent=t.paused!=null?'Дальше':'Пауза';$('#clkp').hidden=!left;
+}
+let resetArm=0;
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-go],[data-task],[data-quiz],[data-open],[data-grade],[data-timer],[data-draw],[data-inter],[data-pick],[data-guess],[data-ai],[data-copy],[data-reset]');
+  if(!b||!started)return;const d=b.dataset,s=ts(T[S.cur].id);
+  if(d.go){e.preventDefault();S.view=d.go;draw(true)}
+  else if(d.task!=null){S.cur=+d.task;draw(true)}
+  else if(d.quiz){s[d.quiz][d.i]=+d.j;draw()}
+  else if(d.open){s.open=true;draw()}
+  else if(d.grade!=null){s.grade=+d.grade;draw()}
+  else if(d.timer){S.timer={end:Date.now()+d.timer*6e4,label:d.label,paused:null};save();tick()}
+  else if(d.draw){const p=EP.map((_,i)=>i).filter(i=>!S.oral.eps.includes(i));S.oral.eps=[0,1,2].map(()=>p.splice(Math.floor(Math.random()*p.length),1)[0]);draw()}
+  else if(d.inter!=null){S.oral.inter=+d.inter;draw()}
+  else if(d.pick){S.oral.cr[d.pick]=+d.n;draw()}
+  else if(d.guess!=null){S.guess[d.guess]=+d.n;draw()}
+  else if(d.ai)runAI();
+  else if(d.copy){const m=$('#aim');try{await navigator.clipboard.writeText(prompt());m.textContent='Запрос скопирован вместе с вашим текстом.'}catch(x){m.textContent='Браузер не дал скопировать. Запрос показан ниже, выделите его вручную.';$('#aio').textContent=prompt()}}
+  else if(d.reset){if(Date.now()-resetArm<6000){S=blank();resetArm=0;draw(true);tick()}else{resetArm=Date.now();$('#rsm').textContent='Сотрутся все тексты и оценки. Нажмите ещё раз, чтобы подтвердить.'}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='txt'){ts(T[S.cur].id).text=e.target.value;words();save()}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chk;if(k){ts(T[S.cur].id).chk[k]=e.target.checked;save()}});
+$('#clkp').onclick=()=>{const t=S.timer;if(!t)return;if(t.paused!=null){t.end=Date.now()+t.paused;t.paused=null}else t.paused=Math.max(0,t.end-Date.now());save();tick()};
+$('#clkx').onclick=()=>{S.timer=null;save();tick()};
+function start(d){
+  if(started)return;let x=d&&d.t?d:null;
+  if(!x)try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(x&&x.t&&x.oral){S=Object.assign(blank(),x);if(!VIEW[S.view])S.view='exam'}
+  started=true;draw();tick();setInterval(tick,500);
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+if(window.claude&&window.claude.use)window.claude.use('sample').then(f=>{sample=f;if(f&&started&&S.view==='mock'&&document.activeElement!==$('#txt'))draw();else if(f&&started)save()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
